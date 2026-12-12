@@ -1,0 +1,23 @@
+{
+  "manifestVersion": 2,
+  "id": "shotai-bot-templates",
+  "name": "ShotAI Bot Templates",
+  "version": "0.1.0",
+  "description": "Ready-to-use Orca bot templates (SOUL.md, MEMORY.md, create command, and sanitized .mcp.json) for local ShotAI MCP workflows.",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "sandboxed-ui",
+  "pluginApi": 1,
+  "contributes": {
+    "panels": [
+      {
+        "id": "shotai-bot-templates",
+        "title": "ShotAI Bots",
+        "icon": "bot",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ]
+  }
+}
