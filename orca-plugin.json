@@ -1,8 +1,11 @@
 {
   "manifestVersion": 2,
+  "publisher": "abu-shotai",
   "id": "shotai-bot-templates",
   "name": "ShotAI Bot Templates",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "license": "MIT",
+  "homepage": "https://github.com/abu-ShotAI/shotai-bot-templates",
   "description": "Ready-to-use Orca bot templates (SOUL.md, MEMORY.md, create command, and sanitized .mcp.json) for local ShotAI MCP workflows.",
   "engines": {
     "orca": ">=1.4.248"
