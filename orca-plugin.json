@@ -1,16 +1,40 @@
 {
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
   "manifestVersion": 2,
-  "publisher": "abu-shotai",
   "id": "shotai-bot-templates",
   "name": "ShotAI Bot Templates",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
+  "author": {
+    "name": "abu-ShotAI"
+  },
+  "repository": "https://github.com/abu-ShotAI/shotai-bot-templates",
   "homepage": "https://github.com/abu-ShotAI/shotai-bot-templates",
-  "description": "Ready-to-use Orca bot templates (SOUL.md, MEMORY.md, create command, and sanitized .mcp.json) for local ShotAI MCP workflows.",
+  "description": "5 ready-to-use Orca bot templates for local ShotAI MCP video libraries — 1-step setup script, daily prompt recipes, SOUL.md, MEMORY.md, and sanitized .mcp.json.",
+  "icon": "docs/media/icon.png",
+  "cover": {
+    "path": "docs/media/cover.png",
+    "alt": "ShotAI Bot Templates Orca sidebar plugin showing 5 local ShotAI MCP bot workflows, workspace defaults, and 1-step setup generator"
+  },
+  "screenshots": [
+    {
+      "path": "docs/media/screenshot-panel.png",
+      "alt": "ShotAI Bot Templates Orca sidebar panel paired with generated 1-step setup script and 6 output artifact tabs",
+      "caption": "Configure defaults once and export a 1-step setup script, prompt recipes, SOUL.md, MEMORY.md, and .mcp.json",
+      "theme": "dark"
+    },
+    {
+      "path": "docs/media/screenshot-workflows.png",
+      "alt": "Overview of all 5 ShotAI MCP workflows with built-in daily prompt recipes and verified deliverables",
+      "caption": "5 specialized video-library bots with 15 built-in daily prompt recipes and verified end-to-end deliverables",
+      "theme": "dark"
+    }
+  ],
   "engines": {
     "orca": ">=1.4.248"
   },
   "execution": "sandboxed-ui",
+  "capabilities": [],
   "pluginApi": 1,
   "contributes": {
     "panels": [

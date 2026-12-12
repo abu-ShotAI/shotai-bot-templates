@@ -7,6 +7,7 @@ import {
   CodeView,
   Collapsible,
   files,
+  Grid,
   Heading,
   Input,
   KeyValue,
@@ -28,9 +29,14 @@ import {
   buildCreateCommand,
   buildMcpJson,
   buildMemoryMarkdown,
+  buildPromptRecipesMarkdown,
+  buildSetupScript,
   buildSoulMarkdown,
+  DEFAULT_EXPORT_DIR,
   DEFAULT_SHOTAI_ENDPOINT,
   getTemplate,
+  NLE_OPTIONS,
+  renderPromptText,
   toBotSlug,
   type BotTemplateId
 } from './templates'
@@ -39,7 +45,10 @@ const selectedId = atom<BotTemplateId>('shotai.selectedTemplate', 'shot-scout')
 const customName = atom<string>('shotai.botName', 'Shot Scout')
 const selectedAgent = atom<string>('shotai.agent', 'copilot')
 const endpointUrl = atom<string>('shotai.endpoint', DEFAULT_SHOTAI_ENDPOINT)
-const activeTab = atom<string>('shotai.activeTab', 'command')
+const defaultCollection = atom<string>('shotai.defaultCollection', '')
+const targetNle = atom<string>('shotai.targetNle', 'fcp7xml')
+const exportDir = atom<string>('shotai.exportDir', DEFAULT_EXPORT_DIR)
+const activeTab = atom<string>('shotai.activeTab', 'setup')
 const saveNotice = atom<string>('shotai.saveNotice', '')
 
 function selectTemplate(id: BotTemplateId): void {
@@ -69,14 +78,25 @@ export default function Panel() {
   const botName = read(customName)
   const agent = read(selectedAgent)
   const endpoint = read(endpointUrl)
+  const collection = read(defaultCollection)
+  const nle = read(targetNle)
+  const outDir = read(exportDir)
   const tab = read(activeTab)
   const notice = read(saveNotice)
+
+  const configOptions = {
+    defaultCollection: collection,
+    targetNle: nle,
+    exportDir: outDir
+  }
 
   const slug = toBotSlug(botName, template.id)
   const createCmd = buildCreateCommand(template, botName, agent)
   const soulMd = buildSoulMarkdown(template, botName, endpoint)
-  const memoryMd = buildMemoryMarkdown(template, endpoint)
+  const memoryMd = buildMemoryMarkdown(template, endpoint, configOptions)
   const mcpJson = buildMcpJson(endpoint)
+  const setupScript = buildSetupScript(template, botName, agent, endpoint, configOptions)
+  const promptsMd = buildPromptRecipesMarkdown(template, botName, configOptions)
 
   return (
     <Stack gap="md">
@@ -86,7 +106,7 @@ export default function Panel() {
       </Row>
 
       <Text muted size="xs">
-        Pick a ShotAI local MCP workflow template to generate a sanitized bot creation command, SOUL.md, MEMORY.md, and .mcp.json.
+        Pick a ShotAI local MCP workflow to generate a 1-step setup script, ready-to-use prompt recipes, SOUL.md, MEMORY.md, and sanitized .mcp.json.
       </Text>
 
       <List label="ShotAI bot templates">
@@ -113,32 +133,103 @@ export default function Panel() {
               { label: 'MCP Tools', value: template.tools.join(', '), code: true }
             ]}
           />
-          <Input
-            label="Bot Name"
-            value={botName}
-            placeholder={template.defaultName}
-            onChange={(value) => set(customName, value)}
-          />
-          <Select
-            label="Agent Runtime"
-            value={agent}
-            options={AGENT_OPTIONS}
-            onChange={(value) => set(selectedAgent, value)}
-          />
-          <Input
-            label="ShotAI MCP SSE URL"
-            value={endpoint}
-            placeholder={DEFAULT_SHOTAI_ENDPOINT}
-            onChange={(value) => set(endpointUrl, value)}
-          />
+          <Grid columns={2} gap="sm">
+            <Input
+              label="Bot Name"
+              value={botName}
+              placeholder={template.defaultName}
+              onChange={(value) => set(customName, value)}
+            />
+            <Select
+              label="Agent Runtime"
+              value={agent}
+              options={AGENT_OPTIONS}
+              onChange={(value) => set(selectedAgent, value)}
+            />
+          </Grid>
+          <Grid columns={2} gap="sm">
+            <Input
+              label="Default Collection"
+              value={collection}
+              placeholder="e.g. City & Lifestyle"
+              onChange={(value) => set(defaultCollection, value)}
+            />
+            <Select
+              label="Preferred Export / NLE"
+              value={nle}
+              options={NLE_OPTIONS}
+              onChange={(value) => set(targetNle, value)}
+            />
+          </Grid>
+          <Grid columns={2} gap="sm">
+            <Input
+              label="ShotAI MCP SSE URL"
+              value={endpoint}
+              placeholder={DEFAULT_SHOTAI_ENDPOINT}
+              onChange={(value) => set(endpointUrl, value)}
+            />
+            <Input
+              label="Default Export Dir"
+              value={outDir}
+              placeholder={DEFAULT_EXPORT_DIR}
+              onChange={(value) => set(exportDir, value)}
+            />
+          </Grid>
         </Stack>
       </Card>
 
-      <Callout tone="warning" title="Security & Single-Client Notice" icon="warning">
-        The generated .mcp.json uses a YOUR_SHOTAI_AUTH_TOKEN placeholder—never commit real tokens. ShotAI 1.2.0 supports one local SSE client at a time, so place .mcp.json inside this bot&apos;s own folder (~/.orca/bots/{slug}/.mcp.json).
-      </Callout>
-
       <Tabs label="Generated artifacts" value={tab} onChange={(value) => set(activeTab, value)}>
+        <Tab value="setup" label="1-Step Setup" icon="zap">
+          <Stack gap="xs">
+            <Row justify="between" align="center">
+              <Text size="xs" muted>
+                Writes SOUL.md, MEMORY.md, prompts securely for your token, and chmod 600 .mcp.json
+              </Text>
+              <Button
+                size="xs"
+                variant="outline"
+                icon="download"
+                onPress={() => saveOutput(`setup-${slug}.sh`, 'text/x-shellscript', setupScript)}
+              >
+                Save Setup Script
+              </Button>
+            </Row>
+            <CodeView code={setupScript} language="bash" label="1-Step setup script" wrap maxHeight="md" />
+          </Stack>
+        </Tab>
+
+        <Tab value="prompts" label="Prompts" icon="lightbulb">
+          <Stack gap="sm">
+            <Row justify="between" align="center">
+              <Text size="xs" muted>
+                Daily prompt recipes tailored to your collection &amp; NLE settings
+              </Text>
+              <Button
+                size="xs"
+                variant="outline"
+                icon="download"
+                onPress={() => saveOutput(`${slug}-prompts.md`, 'text/markdown', promptsMd)}
+              >
+                Save Prompts
+              </Button>
+            </Row>
+            {template.promptRecipes.map((recipe, index) => (
+              <Stack key={recipe.title} gap="xs">
+                <Text size="xs" weight="semibold">
+                  {index + 1}. {recipe.title}
+                </Text>
+                <CodeView
+                  code={renderPromptText(recipe.prompt, configOptions)}
+                  language="markdown"
+                  label={recipe.title}
+                  wrap
+                  maxHeight="sm"
+                />
+              </Stack>
+            ))}
+          </Stack>
+        </Tab>
+
         <Tab value="command" label="Create CLI" icon="terminal">
           <Stack gap="xs">
             <Row justify="between" align="center">
@@ -222,11 +313,15 @@ export default function Panel() {
         </Text>
       ) : null}
 
+      <Callout tone="warning" title="Security & Single-Client Notice" icon="warning">
+        Generated .mcp.json uses a YOUR_SHOTAI_AUTH_TOKEN placeholder—never commit real tokens. ShotAI 1.2.0 supports one local SSE client at a time (~/.orca/bots/{slug}/.mcp.json).
+      </Callout>
+
       <Collapsible title="3-Step Quick Start" description="Connect local ShotAI MCP and verify">
         <Stack gap="xs">
           <Text size="xs">1. Open ShotAI -&gt; Settings -&gt; About -&gt; External Agents, enable MCP Server, and copy your Auth Token.</Text>
-          <Text size="xs">2. Create the bot in Orca, save SOUL.md, MEMORY.md, and .mcp.json into ~/.orca/bots/{slug}/, replace YOUR_SHOTAI_AUTH_TOKEN, and run chmod 600 .mcp.json.</Text>
-          <Text size="xs">3. Verify with a read-only prompt in the bot chat: &quot;List all my ShotAI collections.&quot;</Text>
+          <Text size="xs">2. Create the bot in Orca (via Create CLI), then save &amp; run setup-{slug}.sh to write SOUL.md, MEMORY.md, and chmod-600 .mcp.json in one step.</Text>
+          <Text size="xs">3. Open the Prompts tab for ready-to-use workflows, or test read-only first: &quot;List all my ShotAI collections.&quot;</Text>
         </Stack>
       </Collapsible>
     </Stack>

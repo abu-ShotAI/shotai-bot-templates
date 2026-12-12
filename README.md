@@ -3,20 +3,23 @@
 # 🎬 ShotAI Bot Templates
 
 **5 battle-tested Orca bot templates for local [ShotAI](https://www.shotai.io) MCP video libraries.**  
-Search B-Roll, verify frames visually, audit indexing hygiene, and hand off NLE roughcuts — **100% local-first, zero secrets committed**.
+Search B-Roll, verify frames visually, audit indexing hygiene, and hand off NLE roughcuts — **1-step setup script, 15 built-in prompt recipes, 100% local-first, zero secrets committed**.
+
+[![Open in Orca](https://img.shields.io/badge/Open%20in%20Orca-Install%20Plugin-0ea5e9?style=for-the-badge)](orca://plugins/abu-shotai.shotai-bot-templates?catalog=community)
+[![Orca Directory](https://img.shields.io/badge/Orca%20Directory-Community%20Catalog-6366f1?style=for-the-badge)](https://orca.dev/plugins/abu-shotai/shotai-bot-templates)
 
 [![Orca Plugin](https://img.shields.io/badge/Orca%20Plugin-sandboxed--ui-38bdf8?style=flat-square)](https://github.com/abu-ShotAI/shotai-bot-templates/blob/main/orca-plugin.json)
 [![ShotAI MCP](https://img.shields.io/badge/ShotAI%20MCP-v1.2.0%20SSE-22c55e?style=flat-square)](https://www.shotai.io/en/docs/mcp)
 [![Capabilities](https://img.shields.io/badge/Capabilities-0%20Permissions-f59e0b?style=flat-square)](#-security--shotai-v120-guardrails)
 [![Tests](https://img.shields.io/badge/Orca%20Tests-4%2F4%20Passing-a855f7?style=flat-square)](#local-development--verification)
 
-[Quick Start](#-quick-start-60-seconds) · [Real Deliverables](#-real-end-to-end-deliverables) · [5 Real Use Cases](docs/USE_CASES.md) · [HD Promo Video](https://github.com/abu-ShotAI/shotai-bot-templates/releases/tag/v0.1.0) · [Launch Kit](docs/LAUNCH_KIT.md)
+[Quick Start](#-quick-start-60-seconds) · [Real Deliverables](#-real-end-to-end-deliverables) · [5 Real Use Cases](docs/USE_CASES.md) · [Orca Directory](https://orca.dev/plugins/abu-shotai/shotai-bot-templates) · [HD Promo Video](https://github.com/abu-ShotAI/shotai-bot-templates/releases)
 
 <br />
 
 ![ShotAI Bot Templates Demo Preview](docs/media/demo-preview.gif)
 
-<sub>▶ Watch the full 1280×720 HD promo video & 5 per-bot clips on the <a href="https://github.com/abu-ShotAI/shotai-bot-templates/releases/tag/v0.1.0">v0.1.0 Release page</a>.</sub>
+<sub>▶ Watch the full 1280×720 HD promo video & 5 per-bot clips on the <a href="https://github.com/abu-ShotAI/shotai-bot-templates/releases">GitHub Releases page</a>.</sub>
 
 </div>
 
@@ -38,7 +41,7 @@ Connecting an AI agent directly to a local video library sounds simple until you
 
 ## 🎯 5 Practical Bot Templates
 
-Each template generates a ready-to-use `orca bot create --offer` command, `SOUL.md`, `MEMORY.md`, and sanitized `.mcp.json`.  
+Each template generates 6 synchronized artifacts in the sidebar: an interactive **1-Step Setup** script (`setup-<slug>.sh`), 3 tailored daily **Prompt Recipes** (`<slug>-prompts.md`), `orca bot create --offer`, `SOUL.md`, `MEMORY.md` (pre-filled with your default collection, target NLE, and export directory), and sanitized `.mcp.json`.  
 See **[docs/USE_CASES.md](docs/USE_CASES.md)** for full copyable prompts, tool chains, and expected outputs.
 
 | Priority | Template | Practical Case Study | ShotAI MCP Tool Chain |
@@ -105,38 +108,48 @@ Every workflow below was run live against a local **1,288-video / 19-collection*
 
 ### 1. Install the plugin in Orca
 
+Click **[Open in Orca](orca://plugins/abu-shotai.shotai-bot-templates?catalog=community)** (or browse the [Orca Plugin Directory](https://orca.dev/plugins/abu-shotai/shotai-bot-templates)), or install via CLI:
+
 ```sh
 orca plugin install https://github.com/abu-ShotAI/shotai-bot-templates
 ```
 
-Open the **ShotAI Bots** panel in Orca's sidebar, choose a template (we recommend starting with **Shot Scout**), and customize the bot name, runtime (`copilot`, `claude`, `codex`, or `hermes`), and local ShotAI SSE URL.
+Open the **ShotAI Bots** panel in Orca's sidebar, pick a template (we recommend starting with **Shot Scout**), and set your workspace defaults: **Bot Name**, **Agent Runtime** (`copilot`, `claude`, `codex`, or `hermes`), **Default Collection**, **Preferred Export / NLE**, **ShotAI MCP SSE URL**, and **Default Export Dir**.
 
-### 2. Create the bot & save generated artifacts
+### 2. Create the bot & run the 1-Step Setup script
 
-Use the **Save…** button on each tab (or copy directly) to place the generated files into `~/.orca/bots/<bot-slug>/`:
+1. Run the command in the **Create CLI** tab inside an Orca bot chat to create `~/.orca/bots/<bot-slug>/`.
+2. In the **1-Step Setup** tab, click **Save Setup Script** (`setup-<bot-slug>.sh`) and run it:
+
+```sh
+bash setup-shot-scout.sh
+```
+
+The interactive script writes `SOUL.md` and `MEMORY.md`, prompts securely for your local ShotAI token (hidden input from **ShotAI → Settings → About → External Agents**), serializes `.mcp.json` safely, and locks permissions with `chmod 600`.
+
+<details>
+<summary><strong>Prefer manual file placement?</strong></summary>
+
+You can also export each file individually from the **SOUL.md**, **MEMORY.md**, and **.mcp.json** tabs into `~/.orca/bots/<bot-slug>/`:
 
 ```text
 ~/.orca/bots/shot-scout/
 ├── SOUL.md      # Workflow guardrails & visual QA rules
-├── MEMORY.md    # Initial defaults & library notes
-└── .mcp.json    # Sanitized local ShotAI SSE config
+├── MEMORY.md    # Workspace defaults (collection, NLE, export dir)
+└── .mcp.json    # Sanitized local ShotAI SSE config (chmod 600)
 ```
 
-### 3. Add your local ShotAI token & lock permissions
+</details>
 
-Replace `YOUR_SHOTAI_AUTH_TOKEN` in `~/.orca/bots/<bot-slug>/.mcp.json` with your local token from **ShotAI → Settings → MCP**, then restrict file permissions:
+### 3. Run daily workflows from the Prompts tab
 
-```sh
-chmod 600 ~/.orca/bots/shot-scout/.mcp.json
-```
-
-Start chatting with your new bot in Orca!
+Open the **Prompts** tab anytime to copy or save (`<bot-slug>-prompts.md`) 3 reusable prompt recipes already pre-filled with your collection, NLE format, and export folder. Start read-only with: `"List all my ShotAI collections."`
 
 <details>
 <summary><strong>📸 View the Orca sidebar panel screenshot</strong></summary>
 <br />
 <p align="center">
-  <img src="docs/media/panel-english.png" alt="ShotAI Bot Templates Orca Sidebar Panel" width="380" />
+  <img src="docs/media/panel-english.png" alt="ShotAI Bot Templates Orca Sidebar Panel" width="420" />
 </p>
 </details>
 
