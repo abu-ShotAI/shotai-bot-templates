@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xmeml>
+<!--
+  Roughcut Assembler Deliverable (P1)
+  30-second Brand Roughcut: "A Day of an Urban Creator"
+  Generated from verified ShotAI MCP shot boundaries (30 fps non-drop-frame).
+  NOTE: Video-only roughcut handoff (ShotAI FCP7 XML does not include audio tracks).
+-->
+<xmeml version="4">
+  <sequence id="shotai-brand-roughcut-30s">
+    <name>ShotAI_Brand_Roughcut_30s</name>
+    <duration>900</duration>
+    <rate>
+      <timebase>30</timebase>
+      <ntsc>FALSE</ntsc>
+    </rate>
+    <media>
+      <video>
+        <format>
+          <samplecharacteristics>
+            <width>1920</width>
+            <height>1080</height>
+            <pixelaspectratio>square</pixelaspectratio>
+            <rate>
+              <timebase>30</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+          </samplecharacteristics>
+        </format>
+        <track>
+          <!-- Beat 1: Hook (0s - 4s) | Collection: City & Lifestyle | Paris riverfront skyline drone -->
+          <clipitem id="beat-01-hook">
+            <name>Hook_Paris_Skyline_Drone</name>
+            <duration>120</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>0</start>
+            <end>120</end>
+            <in>6840</in>
+            <out>6960</out>
+            <comments>shotId=9d26f1dd-661f-42c3-a2a3-66e434e88c8a | src=00:03:48:00-00:03:52:00</comments>
+          </clipitem>
+
+          <!-- Beat 2: Product / Workspace (4s - 14s) | Collection: Advertisement Assets | Laptop keyboard & screen -->
+          <clipitem id="beat-02-product">
+            <name>Product_Creator_Laptop_Workspace</name>
+            <duration>300</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>120</start>
+            <end>420</end>
+            <in>60</in>
+            <out>360</out>
+            <comments>shotId=fc14835e-2c9c-44ac-a057-8cc7f6c06b55 | src=00:00:02:00-00:00:12:00</comments>
+          </clipitem>
+
+          <!-- Beat 3: Lifestyle (14s - 24s) | Collection: City & Lifestyle | Tokyo elevated train & street flow -->
+          <clipitem id="beat-03-lifestyle">
+            <name>Lifestyle_Tokyo_Train_Street</name>
+            <duration>300</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>420</start>
+            <end>720</end>
+            <in>3510</in>
+            <out>3810</out>
+            <comments>shotId=41faac48-5a0e-4584-b65c-62a7cebf9971 | src=00:01:57:00-00:02:07:00</comments>
+          </clipitem>
+
+          <!-- Beat 4: CTA (24s - 30s) | Collection: City & Lifestyle | Dusk street toward lit skyline (overlay: "Find your next shot.") -->
+          <clipitem id="beat-04-cta">
+            <name>CTA_Dusk_Skyline_Street</name>
+            <duration>180</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>720</start>
+            <end>900</end>
+            <in>9060</in>
+            <out>9240</out>
+            <comments>shotId=55b42715-d19c-42bd-bdf1-2e05947829a8 | src=00:05:02:00-00:05:08:00</comments>
+          </clipitem>
+        </track>
+      </video>
+    </media>
+  </sequence>
+</xmeml>

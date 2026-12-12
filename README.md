@@ -10,7 +10,7 @@ Search B-Roll, verify frames visually, audit indexing hygiene, and hand off NLE 
 [![Capabilities](https://img.shields.io/badge/Capabilities-0%20Permissions-f59e0b?style=flat-square)](#-security--shotai-v120-guardrails)
 [![Tests](https://img.shields.io/badge/Orca%20Tests-4%2F4%20Passing-a855f7?style=flat-square)](#local-development--verification)
 
-[Quick Start](#-quick-start-60-seconds) · [5 Real Use Cases](docs/USE_CASES.md) · [HD Promo Video](https://github.com/abu-ShotAI/shotai-bot-templates/releases/tag/v0.1.0) · [Launch Kit](docs/LAUNCH_KIT.md)
+[Quick Start](#-quick-start-60-seconds) · [Real Deliverables](#-real-end-to-end-deliverables) · [5 Real Use Cases](docs/USE_CASES.md) · [HD Promo Video](https://github.com/abu-ShotAI/shotai-bot-templates/releases/tag/v0.1.0) · [Launch Kit](docs/LAUNCH_KIT.md)
 
 <br />
 
@@ -48,6 +48,50 @@ See **[docs/USE_CASES.md](docs/USE_CASES.md)** for full copyable prompts, tool c
 | **P1** | **`roughcut-assembler`**<br/>*Roughcut Assembler* | **Script-to-Timeline NLE Handoff** — Break a 30s brand script into deduped beats and prepare FCP7 XML (`fcpxml`) for Premiere / Resolve / FCPX | `list_collections` → `search_shots` → `filter_shots` → `analyze_visual` → `export_shots` |
 | **P1** | **`shot-qa-reviewer`**<br/>*Shot QA Reviewer* | **Visual Compliance & Delivery QA** — Batch-flag motion blur, watermarks, or off-brand lighting and auto-suggest clean replacement shots | `list_videos` → `get_video_shots` → `analyze_visual` → `search_shots` |
 | **P2** | **`social-remix-producer`**<br/>*Social Remix Producer* | **Short-Form Montage Planning** — Duration-filtered (`1.5s–3.5s`) Probe-mode cut list before any local Remotion / FFmpeg render | `list_collections` → `search_shots` → `filter_shots` → `analyze_visual` |
+
+---
+
+## 📦 Real End-to-End Deliverables
+
+Every workflow below was run live against a local **1,288-video / 19-collection** ShotAI MCP library. Click any deliverable file to inspect the full artifact:
+
+| Workflow | Real Output Highlight (Captured Live) | Full Deliverable File |
+| :--- | :--- | :--- |
+| **1. Shot Scout** | Caught a semantic false positive: index summary claimed *"low-angle"*, `analyze_visual` verified **high-angle night overhead** before export | [`examples/01-shot-scout/broll-shortlist.md`](examples/01-shot-scout/broll-shortlist.md) |
+| **2. Library Curator** | Audited **19 collections / 1,288 unique videos** read-only; verified `0` uncategorized and `0` unindexed clips | [`examples/02-library-curator/library-audit-report.md`](examples/02-library-curator/library-audit-report.md) |
+| **3. Roughcut Assembler** | Built a deduped 4-beat **30s brand timeline** (Hook / Product / Lifestyle / CTA) as standard **FCP7 XML (`xmeml v4`)** at 30 fps | [`examples/03-roughcut-assembler/brand-30s-roughcut.xml`](examples/03-roughcut-assembler/brand-30s-roughcut.xml) |
+| **4. Shot QA Reviewer** | Issued **1 Pass / 1 Review / 1 Reject** — flagged both third-party brand logos + ad text and a summary-vs-frame mismatch | [`examples/04-shot-qa-reviewer/visual-qa-report.md`](examples/04-shot-qa-reviewer/visual-qa-report.md) |
+| **5. Social Remix Producer** | Filtered `1.5s–3.5s` wildlife clips into a machine-readable **15.00s EDL JSON** (4 shots = 11.28s + 3.72s title card) | [`examples/05-social-remix-producer/nature-15s-montage.edl.json`](examples/05-social-remix-producer/nature-15s-montage.edl.json) |
+
+<details>
+<summary><strong>🔍 Preview: Live FCP7 XML Roughcut &amp; 15s Social Remix EDL JSON</strong></summary>
+
+```xml
+<!-- examples/03-roughcut-assembler/brand-30s-roughcut.xml (excerpt) -->
+<clipitem id="beat-01-hook">
+  <name>Hook_Paris_Skyline_Drone</name>
+  <duration>120</duration>
+  <start>0</start><end>120</end>
+  <in>6840</in><out>6960</out>
+  <comments>shotId=9d26f1dd-661f-42c3-a2a3-66e434e88c8a | src=00:03:48:00-00:03:52:00</comments>
+</clipitem>
+```
+
+```json
+// examples/05-social-remix-producer/nature-15s-montage.edl.json (excerpt)
+{
+  "fps": 25,
+  "targetDuration": 15.0,
+  "renderApproved": false,
+  "events": [
+    { "index": 1, "shotId": "d3eb472d-4791-4435-b684-844f548e090a", "visual": "Swarm of butterflies in motion", "timeline": [0.0, 2.8] },
+    { "index": 4, "shotId": "d26aefaa-a8db-4e13-b3a1-7c75c359bb3d", "visual": "Black panther sprinting through trees", "timeline": [8.08, 11.28] },
+    { "index": 5, "type": "title_card", "text": "Follow the tracks.", "timeline": [11.28, 15.0] }
+  ]
+}
+```
+
+</details>
 
 ---
 

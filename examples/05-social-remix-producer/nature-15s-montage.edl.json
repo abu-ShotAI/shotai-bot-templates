@@ -1,0 +1,57 @@
+{
+  "workflow": "social-remix-producer",
+  "mode": "probe",
+  "collection": "Nature & Wildlife",
+  "filter": {
+    "durationRange": {
+      "min": 1.5,
+      "max": 3.5
+    }
+  },
+  "fps": 25,
+  "unit": "seconds",
+  "outExclusive": true,
+  "targetDuration": 15.0,
+  "sourceVideoId": "a8b561d9-f09d-4896-8a86-b10375eee974",
+  "renderApproved": false,
+  "events": [
+    {
+      "index": 1,
+      "type": "video_shot",
+      "shotId": "d3eb472d-4791-4435-b684-844f548e090a",
+      "visual": "Swarm of butterflies in motion",
+      "source": [17.36, 20.16],
+      "timeline": [0.0, 2.8]
+    },
+    {
+      "index": 2,
+      "type": "video_shot",
+      "shotId": "0c1f4308-386a-4c10-bbc4-0d8b2e7ffb9d",
+      "visual": "Deer herd moving through forest",
+      "source": [142.56, 145.52],
+      "timeline": [2.8, 5.76]
+    },
+    {
+      "index": 3,
+      "type": "video_shot",
+      "shotId": "57bf441d-3bde-48f2-b28d-bd5b9f0d2adb",
+      "visual": "Close-up of paw prints on forest floor",
+      "source": [161.32, 163.64],
+      "timeline": [5.76, 8.08]
+    },
+    {
+      "index": 4,
+      "type": "video_shot",
+      "shotId": "d26aefaa-a8db-4e13-b3a1-7c75c359bb3d",
+      "visual": "Black panther sprinting through trees",
+      "source": [184.92, 188.12],
+      "timeline": [8.08, 11.28]
+    },
+    {
+      "index": 5,
+      "type": "title_card",
+      "text": "Follow the tracks.",
+      "timeline": [11.28, 15.0]
+    }
+  ]
+}
